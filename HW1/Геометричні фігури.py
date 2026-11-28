@@ -21,8 +21,8 @@ while k!=0:
     print("*"*(k-1))
     k-=1
 
-for i in range(1,q):
-    if i==1 or i==q-1:
-        print(""+ "*"*(q-1))
+for i in range(1,h+1):
+    if i==1 or i==h:
+        print(""+ "*"*(h))
     else:
-        print("*"+" "*(q-3)+"*")
+        print("*"+" "*(h-2)+"*")
