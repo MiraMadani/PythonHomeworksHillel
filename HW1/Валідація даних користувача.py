@@ -16,6 +16,7 @@
 # пароль має щонайменше 8 символів, не може містити пробіли і не може складатись з одного й того ж символа;
 # Програма повинна вивести загальний результат валідації (валідні данні чи ні) та окремо пояснити кожну невдалу перевірку (що саме не так саме у цьому
 # значенні).
+from idlelib.configdialog import is_int
 
 username=input("Enter username:")
 email=input("Enter email:")
@@ -32,10 +33,10 @@ if username.__contains__(" "):
         print("username can not have spaces")
         flag=False
 
-if not email.__contains__("@"):
-        print("email can must have @")
+if email.count("@")!=1  :
         flag=False
-if not age.is_integer() or age<16:
+        print("email  must have @")
+if  not is_int(age)  or age<16:
         print("age can not be less than 16 and must be an integer")
         flag=False
 if len(password)<8 or password.__contains__(" ") or len(password) > 0 and password == password[0] * len(password):
