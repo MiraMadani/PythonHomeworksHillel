@@ -29,8 +29,7 @@ class BankAccount:
 
     def get_balance(self):
         return self._balance
-    def set_balance(self,balance):
-        self._balance=balance
+
 
     def __str__(self):
         return "Owner: "+str(self.owner)+" Account Number: "+str(self.account_number)+" Balance: "+str(self._balance)
@@ -51,7 +50,7 @@ class SavingsAccount(BankAccount):
             self.interest=interest
 
     def add_interest(self):
-        self.set_balance(self.interest*self.get_balance()/100 +self.get_balance())
+        self._balance+=(self.interest*self.get_balance()/100 +self.get_balance())
 
 
 
