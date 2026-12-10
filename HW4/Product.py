@@ -1,9 +1,14 @@
+Categories = ("Electronics", "Food", "Furniture")
+
+
 class Product:
+
     def __init__(self ,name,price,quantity,category):
         self.__name = name
         self.__price = price
         self.__quantity = quantity
         self.__category = category
+
 
     @property
     def name(self) :
@@ -27,18 +32,18 @@ class Product:
             self.__name=name
 
     @price.setter
-    def name(self, price):
+    def price(self, price):
         if price >0:
             self.__price = price
 
     @quantity.setter
-    def name(self, quantity):
+    def quantity(self, quantity):
         if quantity > 0:
             self.__quantity= quantity
 
     @category.setter
-    def name(self, category):
-        if category =="Electronics":
+    def category(self, category):
+        if category in Categories:
             self.__category=category
 
     def increase_stock(self,amount):
@@ -46,7 +51,7 @@ class Product:
             self.__quantity+=amount
 
     def decrease_stock(self,amount):
-        if amount>0:
+        if amount>0 and self.__quantity>=amount:
             self.__quantity-=amount
 
     def calculate_total_value(self):
@@ -87,3 +92,5 @@ result = product1 + product2  # Множення кількості
 print(result)
 result = product1 * 3
 print(result)
+product1.quantity = 5
+print(product1)
